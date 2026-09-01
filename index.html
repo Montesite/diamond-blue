@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Diamond Blue Representações</title>
+  <meta name="description" content="Diamond Blue Representações — comércio de materiais de construção e representação comercial em Feira de Santana/BA. Tubos e conexões Asperbras, metais sanitários Fort Metais, impermeabilizantes Viapol e argamassas e tintas Biomassa.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Diamond Blue Representações">
+  <meta name="theme-color" content="#051C3D">
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://diamondbluerepresentacoes.com.br/">
+  <meta property="og:title"       content="Diamond Blue Representações">
+  <meta property="og:description" content="Comércio de materiais de construção e representação comercial em Feira de Santana/BA. Mais que representação, uma parceria que constrói.">
+  <meta property="og:image"       content="images/og-image.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Diamond Blue Representações">
+  <meta name="twitter:description" content="Comércio de materiais de construção e representação comercial em Feira de Santana/BA. Mais que representação, uma parceria que constrói.">
+  <meta name="twitter:image"       content="images/og-image.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon"      href="images/favicon.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+    body { font-family: 'Inter', sans-serif; color: var(--texto); background: var(--branco); line-height: 1.7; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+    a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    svg { display: block; }
+
+    :root {
+      --azul-escuro: #051C3D;
+      --azul:        #0D3B7A;
+      --azul-claro:  #1A63B8;
+      --azul-grad:   linear-gradient(135deg, #0D3B7A 0%, #1A63B8 55%, #051C3D 100%);
+      --accent:      #29ABE2;
+      --accent-esc:  #1C8DC4;
+      --accent-claro: #BEEAFB;
+      --branco:      #FFFFFF;
+      --cinza-bg:    #F2F6FC;
+      --texto:       #10233F;
+      --texto-leve:  #55647A;
+      --ff-display:  'Barlow Condensed', sans-serif;
+      --ff-corpo:    'Inter', sans-serif;
+      --header-h:    76px;
+      --radius:      8px;
+    }
+
+    .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+    section { padding: 96px 0; }
+    .icon { flex-shrink: 0; }
+
+    /* ── Barra de progresso ── */
+    .scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--azul-grad); z-index: 2001; transition: width 0.08s linear; }
+
+    /* ─────────────────────────────────────────
+       HEADER
+    ───────────────────────────────────────── */
+    #header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: var(--azul-escuro); height: var(--header-h); border-bottom: 1px solid rgba(41,171,226,0.18); transition: box-shadow 0.3s; }
+    #header.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.35); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+    .logo-wrap img { height: 46px; width: auto; }
+    .nav-links { display: flex; align-items: center; gap: 26px; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.82); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; transition: color 0.2s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent); transition: width 0.25s; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { display: inline-flex; align-items: center; gap: 8px; background: var(--accent) !important; color: var(--azul-escuro) !important; padding: 10px 20px; border-radius: var(--radius); font-weight: 700; font-size: 0.78rem !important; transition: background 0.2s, transform 0.15s !important; }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--accent-esc) !important; transform: translateY(-1px); }
+
+    /* Hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; background: none; border: none; }
+    .hamburger span { display: block; width: 26px; height: 2px; background: var(--accent); border-radius: 2px; transition: 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Nav mobile */
+    #navMenu { display: none; position: fixed; top: var(--header-h); left: 0; right: 0; background: var(--azul-escuro); border-top: 2px solid var(--accent); max-height: 0; overflow: hidden; transition: max-height 0.35s ease; z-index: 999; }
+    #navMenu.open { max-height: 480px; }
+    #navMenu ul { list-style: none; padding: 1rem 1.5rem 1.5rem; }
+    #navMenu ul li a { display: flex; align-items: center; gap: 10px; padding: 14px 0; color: rgba(255,255,255,0.85); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.08); transition: color 0.2s, padding-left 0.2s; }
+    #navMenu ul li:last-child a { border-bottom: none; }
+    #navMenu ul li a:hover { color: var(--accent); padding-left: 8px; }
+
+    /* ─────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      min-height: 100svh;
+      padding-top: var(--header-h);
+      background:
+        linear-gradient(135deg, rgba(5,28,61,0.78) 0%, rgba(13,59,122,0.70) 55%, rgba(5,28,61,0.82) 100%),
+        url('images/hero-construcao.jpg') center / cover no-repeat;
+      background-color: var(--azul-escuro);
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(41,171,226,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(41,171,226,0.06) 1px, transparent 1px);
+      background-size: 56px 56px;
+      pointer-events: none;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -5%;
+      width: 50%;
+      height: 140%;
+      background: radial-gradient(ellipse, rgba(41,171,226,0.22) 0%, transparent 65%);
+      pointer-events: none;
+      animation: heroGlowDrift 14s ease-in-out infinite alternate;
+    }
+    @keyframes heroGlowDrift {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-4%, 3%) scale(1.08); }
+    }
+
+    .hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 1; }
+
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(41,171,226,0.16); border: 1px solid rgba(41,171,226,0.42); color: var(--accent-claro); font-size: 0.7rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; margin-bottom: 24px; }
+
+    .hero-text h1 { font-family: var(--ff-display); font-size: clamp(2.6rem, 5vw, 4.4rem); color: var(--branco); line-height: 1.05; letter-spacing: 1px; margin-bottom: 10px; text-transform: uppercase; }
+    .hero-text h1 span { color: var(--accent-claro); }
+
+    .hero-text h2 { font-size: clamp(0.95rem, 1.6vw, 1.08rem); color: rgba(255,255,255,0.85); font-weight: 400; line-height: 1.8; max-width: 500px; margin-bottom: 16px; }
+
+    .hero-slogan { font-style: italic; font-size: 0.98rem; font-weight: 500; color: var(--accent-claro); margin-bottom: 40px; position: relative; padding-left: 16px; max-width: 480px; line-height: 1.6; }
+    .hero-slogan::before { content: ''; position: absolute; left: 0; top: 4px; width: 3px; height: calc(100% - 8px); background: var(--accent); border-radius: 2px; }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 52px; }
+
+    /* Botões */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--ff-corpo); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.5px; padding: 0.85rem 1.75rem; border-radius: var(--radius); cursor: pointer; border: none; transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s; position: relative; overflow: hidden; }
+    .btn-ripple { position: absolute; border-radius: 50%; background: currentColor; opacity: 0.32; transform: scale(0); animation: btnRipple 0.6s ease-out; pointer-events: none; }
+    @keyframes btnRipple { to { transform: scale(2.6); opacity: 0; } }
+    .btn:active { transform: scale(0.98); }
+    .btn-accent, .btn-azul { position: relative; overflow: hidden; }
+    .btn-accent::before, .btn-azul::before {
+      content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+      background: linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.35) 50%, transparent 100%);
+      transform: skewX(-20deg); transition: left 0.55s ease;
+    }
+    .btn-accent:hover::before, .btn-azul:hover::before { left: 120%; }
+    .btn-accent { background: var(--accent); color: var(--azul-escuro); }
+    .btn-accent:hover { background: var(--accent-esc); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(41,171,226,0.35); }
+    .btn-outline-branco { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.9); border: 2px solid rgba(255,255,255,0.6); }
+    .btn-outline-branco:hover { background: var(--accent); border-color: var(--accent); color: var(--azul-escuro); transform: translateY(-2px); }
+    .btn-azul { background: var(--azul); color: #fff; }
+    .btn-azul:hover { background: var(--azul-claro); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(13,59,122,0.3); }
+    .btn-outline-azul { background: rgba(13,59,122,0.08); color: var(--azul); border: 2px solid rgba(13,59,122,0.5); }
+    .btn-outline-azul:hover { background: var(--azul); border-color: var(--azul); color: #fff; }
+
+    /* Hero stats */
+    .hero-stats { display: flex; gap: 0; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 28px; flex-wrap: wrap; row-gap: 14px; }
+    .hero-stat { flex: 1; min-width: 140px; padding-right: 24px; border-right: 1px solid rgba(255,255,255,0.14); }
+    .hero-stat:last-child { border-right: none; padding-right: 0; padding-left: 24px; }
+    .hero-stat:first-child { padding-left: 0; }
+    .hero-stat strong { display: block; font-family: var(--ff-display); font-size: 2rem; letter-spacing: 1px; color: var(--accent-claro); line-height: 1; margin-bottom: 4px; }
+    .hero-stat span { font-size: 0.7rem; color: rgba(255,255,255,0.75); font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+
+    /* Hero visual */
+    .hero-visual { display: none; justify-content: center; align-items: center; }
+    .hero-logo-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(41,171,226,0.28); border-radius: 16px; padding: 48px 40px; text-align: center; position: relative; overflow: hidden; max-width: 400px; width: 100%; }
+    .hero-logo-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--azul-grad); }
+    .hero-logo-box img { width: 100%; max-width: 300px; margin: 0 auto; }
+    @media (min-width: 1240px) { .hero-visual { display: flex; } }
+
+    /* ─────────────────────────────────────────
+       MARQUEE
+    ───────────────────────────────────────── */
+    .marquee-strip {
+      background: var(--azul-grad);
+      padding: 12px 0; overflow: hidden; white-space: nowrap;
+    }
+    .marquee-track { display: inline-flex; animation: marquee 32s linear infinite; }
+    .marquee-strip:hover .marquee-track { animation-play-state: paused; }
+    .marquee-item { display: inline-flex; align-items: center; color: #fff; font-size: 0.72rem; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; padding: 0 36px; }
+    .marquee-sep { margin-left: 36px; color: rgba(41,171,226,0.65); font-size: 0.5rem; }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* ─────────────────────────────────────────
+       SECTION HELPERS
+    ───────────────────────────────────────── */
+    .section-tag { display: block; width: fit-content; margin: 0 auto 12px; color: var(--azul); font-size: 0.72rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; position: relative; padding: 0 20px; }
+    .section-tag::before, .section-tag::after { content: ''; position: absolute; top: 50%; width: 12px; height: 1px; background: var(--azul); }
+    .section-tag::before { right: 100%; transform: translateX(14px); }
+    .section-tag::after  { left:  100%; transform: translateX(-14px); }
+    .section-tag.tag-left { margin: 0 0 12px; padding: 0 20px 0 0; }
+    .section-tag.tag-left::before { display: none; }
+    .section-title { font-family: var(--ff-display); font-size: clamp(1.8rem, 3.5vw, 2.7rem); letter-spacing: 1px; line-height: 1.1; margin-bottom: 16px; text-align: center; text-transform: uppercase; color: var(--texto); }
+    .section-title.left { text-align: left; }
+    .section-desc { font-size: 1rem; color: var(--texto-leve); max-width: 620px; margin: 0 auto 56px; text-align: center; line-height: 1.75; }
+    .azul-line { width: 48px; height: 3px; background: var(--azul-grad); border-radius: 2px; margin-bottom: 24px; }
+    .azul-line.center { margin: 0 auto 24px; }
+
+    /* ─────────────────────────────────────────
+       SOBRE
+    ───────────────────────────────────────── */
+    #sobre {
+      position: relative; overflow: hidden;
+      background-color: var(--cinza-bg);
+      background-image: url('images/sobre-textura.jpg');
+      background-position: center; background-size: cover; background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+    #sobre::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(242,246,252,0.93);
+      z-index: 0;
+    }
+    #sobre > .container { position: relative; z-index: 1; }
+    .sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .sobre-text .section-tag { margin: 0 0 12px; padding: 0 20px 0 0; }
+    .sobre-text .section-tag::before { display: none; }
+    .sobre-text .section-title { text-align: left; }
+    .sobre-text p { color: var(--texto-leve); line-height: 1.85; margin-bottom: 20px; font-size: 0.97rem; }
+    .sobre-text p strong { color: var(--texto); font-weight: 600; }
+    .sobre-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+    .sobre-stat-box { background: var(--branco); border: 1px solid rgba(13,59,122,0.08); border-radius: 10px; padding: 22px 18px; text-align: center; position: relative; overflow: hidden; }
+    .sobre-stat-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--azul-grad); }
+    .sobre-stat-box strong { display: block; font-family: var(--ff-display); font-size: 2.1rem; letter-spacing: 1px; color: var(--azul); line-height: 1; margin-bottom: 6px; }
+    .sobre-stat-box span { font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--texto-leve); }
+    .sobre-visual { position: relative; border-radius: 16px; overflow: hidden; min-height: 420px; box-shadow: 0 20px 50px rgba(13,59,122,0.18); display: flex; flex-direction: column; justify-content: flex-end; }
+    .sobre-visual img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+    .sobre-visual::before { content:''; position:absolute; inset:0; background: linear-gradient(180deg, rgba(5,28,61,0.08) 0%, rgba(5,28,61,0.6) 100%); z-index:1; }
+    .sobre-visual-card { position: relative; z-index: 2; margin-top: auto; padding: 28px; }
+    .sobre-visual-card .sobre-card-inner { background: rgba(255,255,255,0.96); border-radius: 12px; padding: 22px 24px; }
+    .sobre-list { display: flex; flex-direction: column; gap: 12px; }
+    .sobre-item { display: flex; align-items: flex-start; gap: 12px; }
+    .sobre-item .icon { color: var(--azul); margin-top: 2px; }
+    .sobre-item span { font-size: 0.85rem; color: var(--texto-leve); font-weight: 500; }
+    .sobre-item strong { color: var(--texto); font-weight: 700; }
+
+    /* ─────────────────────────────────────────
+       MARCAS (PRODUTOS)
+    ───────────────────────────────────────── */
+    #marcas {
+      position: relative; overflow: hidden;
+      background-color: var(--branco);
+      background-image: url('images/textura-argamassa.jpg');
+      background-position: center; background-size: cover; background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+    #marcas::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(255,255,255,0.93);
+      z-index: 0;
+    }
+    #marcas > .container { position: relative; z-index: 1; }
+    .produtos-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .produto-card { background: var(--cinza-bg); border: 1px solid rgba(13,59,122,0.07); border-radius: 12px; padding: 30px 24px; position: relative; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; }
+    .produto-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(13,59,122,0.12); border-color: rgba(13,59,122,0.2); }
+    .produto-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--azul-grad); }
+    .produto-icon { width: 52px; height: 52px; background: rgba(13,59,122,0.08); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; color: var(--azul); transition: transform 0.35s ease, background 0.35s ease; }
+    .produto-card:hover .produto-icon { transform: scale(1.12) rotate(-6deg); background: rgba(13,59,122,0.14); }
+    .produto-card h3 { font-family: var(--ff-display); font-size: 1.2rem; letter-spacing: 0.5px; color: var(--texto); margin-bottom: 8px; text-transform: uppercase; }
+    .produto-card p { font-size: 0.85rem; color: var(--texto-leve); line-height: 1.7; }
+    .produtos-marca { display: block; margin-top: 10px; font-size: 0.68rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-esc); }
+    .produtos-cta { text-align: center; margin-top: 48px; }
+
+    /* ─────────────────────────────────────────
+       DIVISOR COM IMAGEM
+    ───────────────────────────────────────── */
+    .divisor-img {
+      position: relative;
+      min-height: 220px;
+      padding: 32px 0;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      clip-path: polygon(0 28px, 100% 0, 100% calc(100% - 28px), 0 100%);
+      margin: -28px 0;
+      z-index: 1;
+      background-attachment: fixed;
+    }
+    .divisor-img::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(120deg, rgba(5,28,61,0.88) 0%, rgba(13,59,122,0.82) 100%);
+    }
+    .divisor-conteudo { position: relative; z-index: 1; text-align: center; padding: 0 24px; max-width: 640px; }
+    .divisor-conteudo p { color: #fff; font-family: var(--ff-display); font-size: clamp(1.2rem, 2.4vw, 1.7rem); letter-spacing: 0.5px; text-transform: uppercase; line-height: 1.3; }
+    .divisor-conteudo .btn { margin-top: 18px; }
+
+    @media (max-width: 768px) {
+      .divisor-img { min-height: 190px; padding: 26px 0; clip-path: polygon(0 16px, 100% 0, 100% calc(100% - 16px), 0 100%); margin: -16px 0; }
+    }
+    @media (max-width: 480px) {
+      .divisor-img { min-height: 170px; padding: 22px 0; }
+    }
+
+    /* ─────────────────────────────────────────
+       MERCADO DE ATUAÇÃO (com imagem)
+    ───────────────────────────────────────── */
+    #mercado { background: var(--cinza-bg); }
+    .servicos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .servico-card { background: var(--branco); border-radius: 14px; overflow: hidden; border: 1px solid rgba(13,59,122,0.07); transition: transform 0.25s, box-shadow 0.25s; }
+    .servico-card:hover { transform: translateY(-6px); box-shadow: 0 18px 44px rgba(13,59,122,0.14); }
+    .servico-img { position: relative; height: 190px; overflow: hidden; }
+    .servico-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .servico-card:hover .servico-img img { transform: scale(1.06); }
+    .servico-img::after { content:''; position:absolute; inset:0; background: linear-gradient(180deg, rgba(5,28,61,0) 40%, rgba(5,28,61,0.55) 100%); }
+    .servico-badge { position: absolute; bottom: 12px; left: 16px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; background: rgba(41,171,226,0.95); color: var(--azul-escuro); font-size: 0.68rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 5px 12px; border-radius: 100px; }
+    .servico-body { padding: 24px 22px 26px; }
+    .servico-body h3 { font-family: var(--ff-display); font-size: 1.25rem; letter-spacing: 0.5px; color: var(--texto); margin-bottom: 8px; text-transform: uppercase; }
+    .servico-body p { font-size: 0.87rem; color: var(--texto-leve); line-height: 1.7; }
+
+    /* ─────────────────────────────────────────
+       PROPÓSITO
+    ───────────────────────────────────────── */
+    #proposito { background: var(--azul-escuro); position: relative; overflow: hidden; }
+    #proposito::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(135deg, rgba(5,28,61,0.80) 0%, rgba(13,59,122,0.72) 100%),
+        url('images/mercado-distribuidores.jpg') center / cover no-repeat;
+      opacity: 1;
+      background-attachment: fixed;
+    }
+    .plano-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+    .plano-text .section-tag { color: var(--accent); margin: 0 0 12px; padding: 0 20px 0 0; }
+    .plano-text .section-tag::before { display: none; }
+    .plano-text .section-tag::after { background: var(--accent); }
+    .plano-text .section-title { text-align: left; color: var(--branco); }
+    .plano-text p { color: rgba(255,255,255,0.85); line-height: 1.85; margin-bottom: 16px; font-size: 0.97rem; max-width: 520px; }
+    .plano-text p.destaque { color: rgba(41,171,226,0.95); font-style: italic; font-weight: 500; }
+    .plano-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(41,171,226,0.3); border-radius: 16px; padding: 36px 32px; position: relative; overflow: hidden; }
+    .plano-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--azul-claro)); }
+    .plano-card h3 { font-family: var(--ff-display); font-size: 1.5rem; letter-spacing: 0.5px; color: var(--branco); margin-bottom: 18px; text-transform: uppercase; }
+    .plano-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
+    .plano-item { display: flex; align-items: flex-start; gap: 12px; }
+    .plano-item .icon { color: var(--accent); margin-top: 2px; }
+    .plano-item span { font-size: 0.9rem; color: rgba(255,255,255,0.92); font-weight: 500; }
+    .plano-item strong { display: block; color: var(--branco); font-weight: 700; margin-bottom: 2px; }
+
+    /* ─────────────────────────────────────────
+       VALORES
+    ───────────────────────────────────────── */
+    #valores {
+      position: relative; overflow: hidden;
+      background-color: var(--branco);
+      background-image: url('images/valores-equipe.jpg');
+      background-position: center; background-size: cover; background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+    #valores::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(255,255,255,0.93);
+      z-index: 0;
+    }
+    #valores > .container { position: relative; z-index: 1; }
+    .dif-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .dif-card { background: var(--cinza-bg); border: 1px solid rgba(13,59,122,0.08); border-radius: 12px; padding: 34px 24px; text-align: center; position: relative; overflow: hidden; transition: border-color 0.25s, transform 0.25s, background 0.25s; }
+    .dif-card:hover { border-color: rgba(13,59,122,0.25); transform: translateY(-4px); background: var(--branco); box-shadow: 0 16px 40px rgba(13,59,122,0.1); }
+    .dif-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--azul-grad); }
+    .dif-icon { display: flex; align-items: center; justify-content: center; color: var(--azul); margin: 0 auto 16px; transition: transform 0.35s ease; }
+    .dif-card:hover .dif-icon { transform: scale(1.15) rotate(6deg); }
+    .dif-card h3 { font-family: var(--ff-display); font-size: 1.1rem; letter-spacing: 0.5px; color: var(--texto); margin-bottom: 10px; text-transform: uppercase; }
+    .dif-card p { font-size: 0.85rem; color: var(--texto-leve); line-height: 1.7; }
+
+    /* ─────────────────────────────────────────
+       CONTATO
+    ───────────────────────────────────────── */
+    #contato {
+      position: relative; overflow: hidden;
+      background-color: var(--cinza-bg);
+      background-image: url('images/mercado-atacado.jpg');
+      background-position: center; background-size: cover; background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+    #contato::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(242,246,252,0.9);
+      z-index: 0;
+    }
+    #contato > .container { position: relative; z-index: 1; }
+    .contato-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .contato-info { display: flex; flex-direction: column; gap: 22px; }
+    .contato-item { display: flex; gap: 16px; align-items: flex-start; }
+    .contato-ico { width: 48px; height: 48px; background: rgba(13,59,122,0.08); border: 1px solid rgba(13,59,122,0.18); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--azul); transition: transform 0.3s ease, background 0.3s ease; }
+    .contato-item:hover .contato-ico { transform: scale(1.1) rotate(-4deg); background: rgba(13,59,122,0.16); }
+    .contato-item-txt label { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--azul); margin-bottom: 4px; }
+    .contato-item-txt span, .contato-item-txt a { color: var(--texto-leve); font-size: 0.92rem; line-height: 1.6; overflow-wrap: anywhere; }
+    .contato-item-txt a:hover { color: var(--azul); }
+    .contato-btn-wrap { margin-top: 8px; }
+    .contato-box { background: var(--branco); border: 1px solid rgba(13,59,122,0.08); border-radius: 16px; padding: 40px 36px; position: relative; overflow: hidden; }
+    .contato-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--azul-grad); }
+    .contato-box h3 { font-family: var(--ff-display); font-size: 1.55rem; letter-spacing: 0.5px; color: var(--texto); margin-bottom: 12px; text-transform: uppercase; }
+    .contato-box p { font-size: 0.9rem; color: var(--texto-leve); line-height: 1.75; margin-bottom: 28px; }
+    .contato-box-footer { margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(13,59,122,0.08); font-size: 0.82rem; color: var(--texto-leve); display: flex; align-items: center; gap: 8px; }
+    .contato-box-footer .icon { color: var(--azul); }
+
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
+    #footer { background: var(--azul-escuro); border-top: 1px solid rgba(41,171,226,0.18); padding: 56px 0 0; }
+    .footer-inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; padding-bottom: 48px; }
+    .footer-brand img { height: 50px; margin-bottom: 16px; }
+    .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 320px; }
+    .footer-brand p strong { color: var(--accent); }
+    .footer-col h4 { font-family: var(--ff-display); font-size: 1rem; letter-spacing: 1.5px; color: var(--accent); margin-bottom: 20px; text-transform: uppercase; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a, .footer-col ul li span { display: inline-flex; align-items: flex-start; gap: 8px; color: rgba(255,255,255,0.55); font-size: 0.85rem; transition: color 0.2s; overflow-wrap: anywhere; }
+    .footer-col ul li a:hover { color: var(--accent); }
+    .footer-col ul li .icon { color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+    .footer-bottom { border-top: 1px solid rgba(41,171,226,0.15); padding: 20px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+    .footer-bottom span { color: var(--accent); }
+
+    /* ─────────────────────────────────────────
+       WHATSAPP FLOAT
+    ───────────────────────────────────────── */
+    .whatsapp-float { position: fixed; bottom: 28px; right: 28px; width: 56px; height: 56px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; z-index: 900; box-shadow: 0 4px 16px rgba(37,211,102,0.4); }
+    .whatsapp-float:hover { background: #1DAA56; }
+
+    /* ─────────────────────────────────────────
+       SCROLL TOP
+    ───────────────────────────────────────── */
+    .scroll-top { position: fixed; bottom: 28px; left: 28px; width: 44px; height: 44px; background: rgba(13,59,122,0.1); border: 1px solid rgba(13,59,122,0.25); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--azul); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.3s, background 0.2s; z-index: 899; }
+    .scroll-top.visible { opacity: 1; pointer-events: auto; }
+    .scroll-top:hover { background: rgba(13,59,122,0.18); }
+
+    /* ─────────────────────────────────────────
+       ANIMAÇÕES FADE
+    ───────────────────────────────────────── */
+    .fade-up { opacity: 0; transform: translateY(32px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-left { opacity: 0; transform: translateX(-32px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade-left.visible { opacity: 1; transform: translateX(0); }
+    .fade-right { opacity: 0; transform: translateX(32px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ── Scrollspy ── */
+    .nav-links a.nav-active { color: var(--accent); }
+    .nav-links a.nav-active::after { width: 100%; }
+
+    /* ── Banner LGPD ── */
+    #lgpd-banner { position: fixed; bottom: 0; left: 0; right: 0; z-index: 1500; background: var(--azul-escuro); border-top: 2px solid rgba(41,171,226,0.4); padding: 20px 0; transform: translateY(100%); transition: transform 0.45s cubic-bezier(0.22,1,0.36,1); box-shadow: 0 -8px 32px rgba(0,0,0,0.35); }
+    #lgpd-banner.show { transform: translateY(0); }
+    .lgpd-inner { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .lgpd-icon { color: var(--accent); flex-shrink: 0; }
+    .lgpd-text { flex: 1; min-width: 220px; }
+    .lgpd-text p { font-size: 0.82rem; color: rgba(255,255,255,0.72); line-height: 1.6; margin: 0; }
+    .lgpd-text a { color: var(--accent); text-decoration: underline; font-weight: 600; }
+    .lgpd-btns { display: flex; gap: 10px; flex-shrink: 0; }
+    .lgpd-aceitar { background: var(--accent); color: var(--azul-escuro); border: none; padding: 10px 22px; border-radius: var(--radius); font-family: var(--ff-corpo); font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+    .lgpd-aceitar:hover { background: var(--accent-esc); }
+    .lgpd-recusar { background: transparent; color: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.25); padding: 10px 18px; border-radius: var(--radius); font-family: var(--ff-corpo); font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+    .lgpd-recusar:hover { border-color: rgba(255,255,255,0.45); color: rgba(255,255,255,0.8); }
+
+    /* Parallax fixo só em telas grandes com mouse — evita bug do Safari iOS e jank de scroll no touch */
+    @media (max-width: 1024px), (hover: none) and (pointer: coarse) {
+      #hero, #sobre, #marcas, #valores, #contato, #proposito::before, .divisor-img {
+        background-attachment: scroll;
+      }
+    }
+
+    /* ══════════════════════════════════════════
+       RESPONSIVIDADE
+    ══════════════════════════════════════════ */
+    @media (max-width: 1239px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      #navMenu   { display: block; }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+      .hero-text h2, .hero-slogan { max-width: 100%; text-align: center; margin-left: auto; margin-right: auto; }
+      .hero-slogan::before { display: none; }
+      .hero-slogan { padding-left: 0; }
+      .hero-btns { justify-content: center; }
+      .hero-badge { margin: 0 auto 24px; }
+      .hero-stats { justify-content: center; max-width: 460px; margin: 0 auto; }
+    }
+
+    /* Zona de transição: hero-visual já aparece mas ainda há pouco espaço lateral */
+    @media (min-width: 1240px) and (max-width: 1440px) {
+      .hero-inner { gap: 44px; }
+      .hero-text h1 { font-size: clamp(2.6rem, 4.1vw, 3.6rem); }
+      .hero-logo-box { max-width: 300px; padding: 36px 28px; }
+    }
+
+    /* Evita card único "sobrando" em grids de 2 colunas */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .servicos-grid > .servico-card:last-child { grid-column: 1 / -1; max-width: calc(50% - 9px); margin: 0 auto; }
+    }
+    @media (min-width: 600px) and (max-width: 1024px) {
+      .dif-grid > .dif-card:last-child { grid-column: 1 / -1; max-width: calc(50% - 8px); margin: 0 auto; }
+    }
+
+    @media (max-width: 1024px) {
+      .sobre-grid { grid-template-columns: 1fr; gap: 40px; }
+      .sobre-text .section-tag { margin: 0 auto 12px; padding: 0 20px; }
+      .sobre-text .section-tag::before { display: block; }
+      .sobre-text .section-title { text-align: center; }
+      .sobre-text p { text-align: center; }
+      .sobre-stats { max-width: 420px; margin: 32px auto 0; }
+      .sobre-visual { min-height: 340px; max-width: 560px; margin: 0 auto; }
+      .azul-line { margin: 0 auto 24px; }
+      .produtos-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .servicos-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      .dif-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .contato-grid { grid-template-columns: 1fr; gap: 40px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .plano-inner { grid-template-columns: 1fr; gap: 40px; }
+      .plano-text .section-title, .plano-text p { text-align: center; margin-left: auto; margin-right: auto; }
+      .plano-text .section-tag { margin: 0 auto 12px; padding: 0 20px; }
+      .plano-text .section-tag::before { display: block; }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 72px 0; }
+      .servicos-grid { grid-template-columns: 1fr; }
+      .dif-grid { grid-template-columns: 1fr 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; text-align: center; gap: 6px; }
+    }
+
+    @media (max-width: 599px) {
+      section { padding: 56px 0; }
+      .container { padding: 0 1.25rem; }
+      .hero-text h1 { font-size: clamp(2.1rem, 9vw, 3rem); }
+      .hero-btns { flex-direction: column; align-items: stretch; }
+      .hero-btns .btn { width: 100%; justify-content: center; min-height: 48px; }
+      .hero-stats { flex-direction: column; align-items: stretch; row-gap: 14px; }
+      .hero-stat { border-right: none !important; border-bottom: 1px solid rgba(255,255,255,0.14); padding: 0 0 14px 0 !important; text-align: center; min-width: 0; }
+      .hero-stat:last-child { border-bottom: none; padding-bottom: 0 !important; }
+      .produtos-grid { grid-template-columns: 1fr 1fr; }
+      .sobre-stats { grid-template-columns: repeat(2, 1fr); }
+      .dif-grid { grid-template-columns: 1fr; }
+      .lgpd-btns { width: 100%; }
+      .lgpd-aceitar, .lgpd-recusar { flex: 1; min-height: 44px; }
+    }
+
+    @media (max-width: 480px) {
+      section { padding: 48px 0; }
+      .container { padding: 0 1rem; }
+      .logo-wrap img { height: 38px; }
+      .whatsapp-float { bottom: 20px; right: 20px; width: 52px; height: 52px; }
+      .scroll-top { bottom: 20px; left: 20px; }
+      #navMenu ul li a { min-height: 48px; }
+      .produtos-grid { grid-template-columns: 1fr; }
+      .divisor-conteudo .btn { width: 100%; }
+      .contato-box { padding: 28px 22px; }
+      .plano-card { padding: 28px 22px; }
+      .produto-card { padding: 24px 18px; }
+      .dif-card { padding: 26px 18px; }
+      .hero-badge { letter-spacing: 1.5px; }
+    }
+
+    @supports (padding-top: env(safe-area-inset-top)) {
+      #header { padding-top: env(safe-area-inset-top); height: calc(var(--header-h) + env(safe-area-inset-top)); }
+      .header-inner { height: var(--header-h); }
+      #navMenu { top: calc(var(--header-h) + env(safe-area-inset-top)); }
+      #hero    { padding-top: calc(var(--header-h) + env(safe-area-inset-top)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up, .fade-left, .fade-right { opacity: 1; transform: none; transition: none; }
+      .marquee-track { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ══════ HEADER ══════ -->
+  <header id="header" role="banner">
+    <div class="container header-inner">
+      <a href="#hero" class="logo-wrap" aria-label="Diamond Blue Representações — página inicial">
+        <img src="images/logo.png" alt="Diamond Blue Representações">
+      </a>
+      <nav role="navigation" aria-label="Menu principal">
+        <ul class="nav-links">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#marcas">Marcas</a></li>
+          <li><a href="#mercado">Mercado</a></li>
+          <li><a href="#valores">Valores</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li>
+            <a href="https://wa.me/5575999732292" target="_blank" rel="noopener noreferrer" class="nav-cta">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.166 6.658 6.602 2.224 12.05 2.224c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994C21.928 17.566 17.494 22 12.05 22"/></svg>
+              WhatsApp
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- NAV MOBILE -->
+  <nav id="navMenu" aria-label="Menu mobile" aria-hidden="true">
+    <ul>
+      <li><a href="#sobre"    class="nav-mob-link">Sobre nós</a></li>
+      <li><a href="#marcas"   class="nav-mob-link">Marcas</a></li>
+      <li><a href="#mercado"  class="nav-mob-link">Mercado</a></li>
+      <li><a href="#valores"  class="nav-mob-link">Valores</a></li>
+      <li><a href="#contato"  class="nav-mob-link">Contato</a></li>
+      <li>
+        <a href="https://wa.me/5575999732292" target="_blank" rel="noopener noreferrer" class="nav-mob-link" style="color:var(--accent)">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.166 6.658 6.602 2.224 12.05 2.224c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994C21.928 17.566 17.494 22 12.05 22"/></svg>
+          Falar pelo WhatsApp
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ══════ HERO ══════ -->
+  <section id="hero" aria-label="Apresentação">
+    <div class="container hero-inner">
+
+      <div class="hero-text">
+        <div class="hero-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          Representação comercial em Feira de Santana/BA
+        </div>
+        <h1>Diamond Blue<br><span>Representações</span></h1>
+        <h2>Comércio de materiais de construção e representação comercial, conectando grandes marcas a construtoras, lojas e distribuidores com um atendimento próximo e eficiente.</h2>
+        <p class="hero-slogan">"Mais que representação, uma parceria que constrói."</p>
+        <div class="hero-btns">
+          <a href="https://wa.me/5575999732292" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.166 6.658 6.602 2.224 12.05 2.224c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994C21.928 17.566 17.494 22 12.05 22"/></svg>
+            Falar com um representante
+          </a>
+          <a href="#marcas" class="btn btn-outline-branco">
+            Conhecer as marcas
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>2018</strong>
+            <span>Ano de fundação</span>
+          </div>
+          <div class="hero-stat">
+            <strong class="counter" data-target="23" data-suffix="+">0+</strong>
+            <span>Anos de experiência</span>
+          </div>
+          <div class="hero-stat">
+            <strong>BA</strong>
+            <span>Feira de Santana e região</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-logo-box fade-right">
+          <img src="images/logo.png" alt="Diamond Blue Representações">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">Asperbras <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Fort Metais <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Viapol <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Biomassa <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Tubos e conexões <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Metais sanitários <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Impermeabilizantes <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Argamassas e tintas <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Representação comercial <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Asperbras <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Fort Metais <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Viapol <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Biomassa <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Tubos e conexões <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Metais sanitários <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Impermeabilizantes <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Argamassas e tintas <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Representação comercial <span class="marquee-sep">✦</span></span>
+    </div>
+  </div>
+
+  <!-- ══════ SOBRE ══════ -->
+  <section id="sobre" aria-labelledby="sobre-titulo">
+    <div class="container">
+      <div class="sobre-grid">
+
+        <div class="sobre-text fade-left">
+          <span class="section-tag tag-left">Quem somos</span>
+          <h2 class="section-title left" id="sobre-titulo">Nossa história</h2>
+          <div class="azul-line"></div>
+          <p>A <strong>Diamond Blue</strong> nasceu em 2018, fundada por <strong>Luís Fabiano</strong> a partir de uma trajetória de 23 anos de experiência profissional em diferentes segmentos, incluindo a construção civil. Depois de anos construindo relacionamentos e entendendo de perto as necessidades do mercado, surgiu o desejo de empreender: conectar grandes marcas aos clientes.</p>
+          <p>O nome nasceu inspirado no <strong>Diamante Azul</strong> — símbolo de valor, força, raridade e excelência. É essa a essência que buscamos levar aos nossos negócios: ser valiosos para clientes e parceiros, fortes diante dos desafios e diferenciados pela qualidade do nosso trabalho.</p>
+          <p>Construímos nossa carteira de clientes mesmo durante os desafios da pandemia, e seguimos crescendo com o mesmo espírito que deu origem à empresa: <strong>transformar oportunidades em crescimento</strong> e construir relações comerciais duradouras.</p>
+          <div class="sobre-stats">
+            <div class="sobre-stat-box">
+              <strong>2018</strong>
+              <span>Ano de fundação</span>
+            </div>
+            <div class="sobre-stat-box">
+              <strong class="counter" data-target="23" data-suffix="+">0+</strong>
+              <span>Anos de experiência</span>
+            </div>
+            <div class="sobre-stat-box">
+              <strong>
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--azul)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </strong>
+              <span>Parceria de verdade</span>
+            </div>
+            <div class="sobre-stat-box">
+              <strong>
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--azul)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </strong>
+              <span>Crescimento contínuo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sobre-visual fade-right">
+          <img src="images/sobre-obra.jpg" alt="Obra em construção civil, atendida pelas marcas representadas pela Diamond Blue">
+          <div class="sobre-visual-card">
+            <div class="sobre-card-inner">
+              <div class="sobre-list">
+                <div class="sobre-item">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--azul)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Missão:</strong> oferecer produtos e soluções de qualidade, conectando marcas, clientes e parceiros com um atendimento próximo, eficiente e confiável</span>
+                </div>
+                <div class="sobre-item">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--azul)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Visão:</strong> ser referência no mercado de materiais de construção e representações, reconhecida pela excelência e pela força das parcerias</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ MARCAS REPRESENTADAS ══════ -->
+  <section id="marcas" aria-labelledby="marcas-titulo">
+    <div class="container">
+      <span class="section-tag">Portfólio de marcas</span>
+      <h2 class="section-title" id="marcas-titulo">Marcas que representamos</h2>
+      <p class="section-desc">Conectamos sua obra, loja ou distribuidora às melhores marcas do mercado da construção civil.</p>
+
+      <div class="produtos-grid">
+        <div class="produto-card fade-up">
+          <div class="produto-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h3>Tubos e conexões</h3>
+          <p>Linha completa para instalações hidráulicas e prediais, com qualidade e disponibilidade.</p>
+          <span class="produtos-marca">Asperbras</span>
+        </div>
+        <div class="produto-card fade-up" style="transition-delay:.06s">
+          <div class="produto-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          </div>
+          <h3>Metais sanitários</h3>
+          <p>Metais e acessórios com design e durabilidade para todo tipo de obra e reforma.</p>
+          <span class="produtos-marca">Fort Metais</span>
+        </div>
+        <div class="produto-card fade-up" style="transition-delay:.12s">
+          <div class="produto-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.8A7 7 0 1 0 4 14.9"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg>
+          </div>
+          <h3>Impermeabilizantes</h3>
+          <p>Soluções para proteção e durabilidade de lajes, fundações e coberturas.</p>
+          <span class="produtos-marca">Viapol</span>
+        </div>
+        <div class="produto-card fade-up" style="transition-delay:.18s">
+          <div class="produto-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="6" rx="1"/><line x1="9" y1="10" x2="9" y2="14"/><line x1="9" y1="14" x2="15" y2="14"/><line x1="15" y1="14" x2="15" y2="20"/></svg>
+          </div>
+          <h3>Argamassas e tintas</h3>
+          <p>Qualidade e rendimento para cada etapa da obra, do reboco ao acabamento.</p>
+          <span class="produtos-marca">Biomassa</span>
+        </div>
+      </div>
+
+      <div class="produtos-cta">
+        <a href="https://wa.me/5575999732292" target="_blank" rel="noopener noreferrer" class="btn btn-azul">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.166 6.658 6.602 2.224 12.05 2.224c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994C21.928 17.566 17.494 22 12.05 22"/></svg>
+          Consultar disponibilidade
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ DIVISOR ══════ -->
+  <div class="divisor-img" style="background-image:url('images/divisor-armazem.jpg')" role="presentation">
+    <div class="divisor-conteudo">
+      <p>Do fabricante até o seu ponto de venda</p>
+    </div>
+  </div>
+
+  <!-- ══════ MERCADO DE ATUAÇÃO ══════ -->
+  <section id="mercado" aria-labelledby="mercado-titulo">
+    <div class="container">
+      <span class="section-tag">Onde atuamos</span>
+      <h2 class="section-title" id="mercado-titulo">Mercado de atuação</h2>
+      <p class="section-desc">Atendemos todo o canal de distribuição da construção civil, com relacionamento próximo em cada etapa.</p>
+
+      <div class="servicos-grid">
+        <div class="servico-card fade-up">
+          <div class="servico-img">
+            <img src="images/mercado-construtoras.jpg" alt="Trabalhador em obra de construção civil" loading="lazy">
+            <span class="servico-badge">Construtoras</span>
+          </div>
+          <div class="servico-body">
+            <h3>Construtoras</h3>
+            <p>Fornecimento de materiais de qualidade para obras residenciais, comerciais e industriais.</p>
+          </div>
+        </div>
+        <div class="servico-card fade-up" style="transition-delay:.08s">
+          <div class="servico-img">
+            <img src="images/mercado-varejo.jpg" alt="Fachada de loja de materiais de construção" loading="lazy">
+            <span class="servico-badge">Varejo</span>
+          </div>
+          <div class="servico-body">
+            <h3>Home centers e lojas de varejo</h3>
+            <p>Portfólio completo para abastecer o giro do seu ponto de venda com marcas de confiança.</p>
+          </div>
+        </div>
+        <div class="servico-card fade-up" style="transition-delay:.16s">
+          <div class="servico-img">
+            <img src="images/mercado-atacado.jpg" alt="Armazém de logística e distribuição" loading="lazy">
+            <span class="servico-badge">Atacado</span>
+          </div>
+          <div class="servico-body">
+            <h3>Atacadistas e distribuidores</h3>
+            <p>Parceria comercial para grandes volumes, com prazos e condições que fortalecem sua operação.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ PROPÓSITO ══════ -->
+  <section id="proposito" aria-labelledby="proposito-titulo">
+    <div class="container plano-inner">
+
+      <div class="plano-text fade-left">
+        <span class="section-tag">Nosso propósito</span>
+        <h2 class="section-title" id="proposito-titulo">Missão, visão e propósito</h2>
+        <div class="azul-line"></div>
+        <p>Trabalhamos para <strong>conectar pessoas, marcas e oportunidades</strong>, construindo resultados e transformando parcerias em crescimento — para clientes, fornecedores e para a nossa equipe.</p>
+        <p class="destaque">"Mais que representação, uma parceria que constrói."</p>
+      </div>
+
+      <div class="plano-card fade-right">
+        <h3>Compromisso com quem constrói</h3>
+        <div class="plano-list">
+          <div class="plano-item">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong>Missão</strong>Oferecer produtos e soluções de qualidade, conectando marcas, clientes e parceiros com atendimento eficiente e confiável.</span>
+          </div>
+          <div class="plano-item">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong>Visão</strong>Ser referência no mercado de materiais de construção e representações, reconhecida pela excelência e credibilidade.</span>
+          </div>
+          <div class="plano-item">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong>Propósito</strong>Gerar crescimento e resultados sustentáveis para todos os envolvidos em nossas parcerias.</span>
+          </div>
+        </div>
+        <a href="https://wa.me/5575999732292" target="_blank" rel="noopener noreferrer" class="btn btn-accent" style="width:100%;justify-content:center">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.166 6.658 6.602 2.224 12.05 2.224c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994C21.928 17.566 17.494 22 12.05 22"/></svg>
+          Fale com a Diamond Blue
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════ VALORES ══════ -->
+  <section id="valores" aria-labelledby="valores-titulo">
+    <div class="container">
+      <span class="section-tag">O que nos guia</span>
+      <h2 class="section-title" id="valores-titulo">Nossos valores</h2>
+      <p class="section-desc">Princípios que sustentam cada parceria e cada entrega da Diamond Blue.</p>
+      <div class="dif-grid">
+        <div class="dif-card fade-up">
+          <div class="dif-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+          <h3>Relacionamento</h3>
+          <p>Construímos relações sólidas e duradouras com clientes, fornecedores, parceiros e nossa equipe.</p>
+        </div>
+        <div class="dif-card fade-up" style="transition-delay:0.05s">
+          <div class="dif-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+          <h3>Compromisso com resultados</h3>
+          <p>Trabalhamos com foco, determinação e responsabilidade para alcançar resultados cada vez melhores.</p>
+        </div>
+        <div class="dif-card fade-up" style="transition-delay:0.1s">
+          <div class="dif-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Credibilidade e ética</h3>
+          <p>Agimos com transparência, respeito e honestidade em todas as nossas relações.</p>
+        </div>
+        <div class="dif-card fade-up" style="transition-delay:0.15s">
+          <div class="dif-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          <h3>Excelência</h3>
+          <p>Buscamos fazer o melhor em cada detalhe, com qualidade em produtos, serviços e atendimento.</p>
+        </div>
+        <div class="dif-card fade-up" style="transition-delay:0.2s">
+          <div class="dif-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+          <h3>Inovação e crescimento</h3>
+          <p>Estamos sempre em busca de novas oportunidades, soluções e formas de evoluir.</p>
+        </div>
+        <div class="dif-card fade-up" style="transition-delay:0.25s">
+          <div class="dif-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3>Trabalho em equipe</h3>
+          <p>Valorizamos as pessoas e acreditamos que grandes resultados são construídos juntos.</p>
+        </div>
+        <div class="dif-card fade-up" style="transition-delay:0.3s">
+          <div class="dif-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <h3>Respeito</h3>
+          <p>Tratamos clientes, parceiros e colaboradores com respeito, valorizando cada pessoa e cada relação.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ DIVISOR ══════ -->
+  <div class="divisor-img" style="background-image:url('images/textura-argamassa.jpg')" role="presentation">
+    <div class="divisor-conteudo">
+      <p>Atendimento rápido, direto pelo WhatsApp</p>
+      <a href="https://wa.me/5575999732292" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.166 6.658 6.602 2.224 12.05 2.224c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994C21.928 17.566 17.494 22 12.05 22"/></svg>
+        Falar agora
+      </a>
+    </div>
+  </div>
+
+  <!-- ══════ CONTATO ══════ -->
+  <section id="contato" aria-labelledby="contato-titulo">
+    <div class="container">
+      <span class="section-tag">Fale conosco</span>
+      <h2 class="section-title" id="contato-titulo">Entre em contato</h2>
+      <p class="section-desc">Fale com a gente para representar sua marca, fechar uma parceria ou tirar dúvidas sobre nosso portfólio.</p>
+
+      <div class="contato-grid">
+
+        <div class="contato-info fade-left">
+          <div class="contato-item">
+            <div class="contato-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div class="contato-item-txt">
+              <label>Endereço</label>
+              <span>Rua Utinga, 143 — Mangabeira<br>Feira de Santana/BA — CEP 44056-420</span>
+            </div>
+          </div>
+          <div class="contato-item">
+            <div class="contato-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.166 6.658 6.602 2.224 12.05 2.224c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994C21.928 17.566 17.494 22 12.05 22"/></svg>
+            </div>
+            <div class="contato-item-txt">
+              <label>WhatsApp / Telefone</label>
+              <a href="https://wa.me/5575999732292">(75) 99973-2292</a>
+            </div>
+          </div>
+          <div class="contato-item">
+            <div class="contato-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg></div>
+            <div class="contato-item-txt">
+              <label>E-mail</label>
+              <a href="mailto:luisfabiano@diamondbluerepresentacoes.com.br">luisfabiano@diamondbluerepresentacoes.com.br</a>
+            </div>
+          </div>
+          <div class="contato-item">
+            <div class="contato-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+            <div class="contato-item-txt">
+              <label>Instagram</label>
+              <a href="https://instagram.com/diamond.rep" target="_blank" rel="noopener noreferrer">@diamond.rep</a>
+            </div>
+          </div>
+          <div class="contato-item">
+            <div class="contato-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div class="contato-item-txt">
+              <label>Horário de funcionamento</label>
+              <span>Segunda a sexta-feira, em horário comercial</span>
+            </div>
+          </div>
+          <div class="contato-btn-wrap">
+            <a href="https://wa.me/5575999732292" target="_blank" rel="noopener noreferrer" class="btn btn-azul">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.166 6.658 6.602 2.224 12.05 2.224c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994C21.928 17.566 17.494 22 12.05 22"/></svg>
+              Chamar no WhatsApp agora
+            </a>
+          </div>
+        </div>
+
+        <div class="contato-box fade-right">
+          <h3>Solicite uma parceria comercial</h3>
+          <p>Atendemos via WhatsApp com agilidade. Conte para a gente sobre sua obra, loja ou distribuidora, e vamos encontrar a melhor solução em materiais de construção para o seu negócio.</p>
+          <a href="https://wa.me/5575999732292" target="_blank" rel="noopener noreferrer" class="btn btn-accent" style="width:100%;justify-content:center;min-height:52px;font-size:0.95rem">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.166 6.658 6.602 2.224 12.05 2.224c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994C21.928 17.566 17.494 22 12.05 22"/></svg>
+            Falar no WhatsApp
+          </a>
+          <div class="contato-box-footer">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Respondemos com agilidade durante o horário comercial.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ FOOTER ══════ -->
+  <footer id="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+
+        <div class="footer-brand">
+          <img src="images/logo.png" alt="Diamond Blue Representações">
+          <p>Comércio de materiais de construção e representação comercial. <strong>Mais que representação, uma parceria que constrói.</strong></p>
+          <p style="margin-top:10px">Feira de Santana — BA</p>
+          <p style="margin-top:10px;font-size:0.75rem;color:rgba(255,255,255,0.35)">Diamond Blue Comércio de Materiais de Construção e Representações Ltda<br>CNPJ 31.353.814/0001-33</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#sobre">Sobre nós</a></li>
+            <li><a href="#marcas">Marcas</a></li>
+            <li><a href="#mercado">Mercado</a></li>
+            <li><a href="#valores">Valores</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contato</h4>
+          <ul>
+            <li>
+              <a href="https://wa.me/5575999732292" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.166 6.658 6.602 2.224 12.05 2.224c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994C21.928 17.566 17.494 22 12.05 22"/></svg>
+                (75) 99973-2292
+              </a>
+            </li>
+            <li>
+              <a href="mailto:luisfabiano@diamondbluerepresentacoes.com.br">
+                <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg>
+                luisfabiano@diamondbluerepresentacoes.com.br
+              </a>
+            </li>
+            <li>
+              <a href="https://instagram.com/diamond.rep" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                @diamond.rep
+              </a>
+            </li>
+            <li>
+              <span>
+                <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Mangabeira — Feira de Santana/BA
+              </span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 <span>Diamond Blue Representações</span>. Todos os direitos reservados.</p>
+        <p>Mais que representação, uma <span>parceria</span> que constrói</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════ BANNER LGPD ══════ -->
+  <div id="lgpd-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies e privacidade">
+    <div class="container lgpd-inner">
+      <svg class="lgpd-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <div class="lgpd-text">
+        <p>
+          Utilizamos cookies para melhorar sua experiência de navegação, em conformidade com a
+          <strong style="color:rgba(255,255,255,0.9)">LGPD (Lei nº 13.709/2018)</strong>.
+          Ao continuar navegando, você concorda com nossa
+          <a href="#" onclick="return false;">Política de Privacidade</a>.
+        </p>
+      </div>
+      <div class="lgpd-btns">
+        <button class="lgpd-aceitar" id="lgpdAceitar">Aceitar cookies</button>
+        <button class="lgpd-recusar" id="lgpdRecusar">Recusar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rodapé MonteSite - Atualização Automática -->
+  <div id="montesite-footer-badge"></div>
+  <script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
+
+  <!-- WhatsApp flutuante -->
+  <a href="https://wa.me/5575999732292"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="whatsapp-float"
+     aria-label="Fale conosco pelo WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.166 6.658 6.602 2.224 12.05 2.224c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994C21.928 17.566 17.494 22 12.05 22"/></svg>
+  </a>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top" id="scrollTop" aria-label="Voltar ao topo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script>
+    /* ── Header + barra de progresso ── */
+    const header      = document.getElementById('header');
+    const progressBar = document.getElementById('scrollProgress');
+    const scrollBtn   = document.getElementById('scrollTop');
+
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      const total    = document.body.scrollHeight - window.innerHeight;
+      progressBar.style.width = (total > 0 ? (scrolled / total * 100) : 0) + '%';
+      header.classList.toggle('scrolled', scrolled > 60);
+      scrollBtn.classList.toggle('visible', scrolled > 400);
+    }, { passive: true });
+
+    scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* ── Hamburger ── */
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const navMenu      = document.getElementById('navMenu');
+
+    hamburgerBtn.addEventListener('click', () => {
+      const open = navMenu.classList.toggle('open');
+      hamburgerBtn.classList.toggle('open', open);
+      hamburgerBtn.setAttribute('aria-expanded', open);
+      navMenu.setAttribute('aria-hidden', !open);
+    });
+
+    navMenu.querySelectorAll('.nav-mob-link').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        hamburgerBtn.classList.remove('open');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+        navMenu.setAttribute('aria-hidden', 'true');
+      });
+    });
+
+    /* ── Fade in ao scroll ── */
+    const fadeEls = document.querySelectorAll('.fade-up, .fade-left, .fade-right');
+    const fadeObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); fadeObs.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(el => fadeObs.observe(el));
+
+    /* ── Contadores animados ── */
+    (function() {
+      const counters = document.querySelectorAll('.counter');
+      if (!counters.length) return;
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          const el = e.target, target = +el.dataset.target, suffix = el.dataset.suffix || '';
+          const steps = 1200 / 16; let cur = 0;
+          const tick = setInterval(() => {
+            cur += target / steps;
+            if (cur >= target) { cur = target; clearInterval(tick); }
+            el.textContent = Math.floor(cur) + suffix;
+          }, 16);
+          obs.unobserve(el);
+        });
+      }, { threshold: 0.5 });
+      counters.forEach(c => obs.observe(c));
+    })();
+
+    /* ── Tilt 3D nos cards (só em dispositivos com mouse) ── */
+    (function() {
+      if (!window.matchMedia('(pointer: fine)').matches) return;
+      const tiltEls = document.querySelectorAll('.produto-card, .servico-card, .dif-card, .plano-card, .contato-box');
+      tiltEls.forEach(el => {
+        el.addEventListener('mouseenter', () => { el.style.transition = 'transform 0.1s ease'; });
+        el.addEventListener('mousemove', (e) => {
+          const r = el.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          const rx = (0.5 - py) * 9;
+          const ry = (px - 0.5) * 9;
+          el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+        });
+        el.addEventListener('mouseleave', () => {
+          el.style.transition = 'transform 0.5s cubic-bezier(0.22,1,0.36,1)';
+          el.style.transform = '';
+        });
+      });
+    })();
+
+    /* ── Ripple nos botões ── */
+    (function() {
+      document.querySelectorAll('.btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const r = btn.getBoundingClientRect();
+          const ripple = document.createElement('span');
+          const size = Math.max(r.width, r.height);
+          ripple.className = 'btn-ripple';
+          ripple.style.width = ripple.style.height = size + 'px';
+          ripple.style.left = (e.clientX - r.left - size / 2) + 'px';
+          ripple.style.top  = (e.clientY - r.top  - size / 2) + 'px';
+          btn.appendChild(ripple);
+          ripple.addEventListener('animationend', () => ripple.remove());
+        });
+      });
+    })();
+
+    /* ── Scrollspy ── */
+    (function() {
+      const navLinks  = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+      if (!navLinks.length) return;
+      const sectionIds = Array.from(navLinks).map(a => a.getAttribute('href')).filter(h => h && h.startsWith('#')).map(h => h.slice(1));
+      const sections   = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+      function setActive() {
+        const scrollY = window.scrollY, winH = window.innerHeight;
+        let cur = sectionIds[0];
+        sections.forEach(s => { if (scrollY >= s.offsetTop - Math.round(winH * 0.38)) cur = s.id; });
+        navLinks.forEach(a => a.classList.toggle('nav-active', a.getAttribute('href') === '#' + cur));
+      }
+      window.addEventListener('scroll', setActive, { passive: true });
+      setActive();
+    })();
+
+    /* ── Banner LGPD ── */
+    (function() {
+      const banner = document.getElementById('lgpd-banner');
+      const btnA   = document.getElementById('lgpdAceitar');
+      const btnR   = document.getElementById('lgpdRecusar');
+      if (!banner) return;
+      const KEY = 'diamondblue_lgpd';
+      function hide() { banner.classList.remove('show'); setTimeout(() => banner.remove(), 500); }
+      if (!localStorage.getItem(KEY)) setTimeout(() => banner.classList.add('show'), 1200);
+      btnA.addEventListener('click', () => { localStorage.setItem(KEY, 'aceito');   hide(); });
+      btnR.addEventListener('click', () => { localStorage.setItem(KEY, 'recusado'); hide(); });
+    })();
+  </script>
+
+</body>
+</html>
